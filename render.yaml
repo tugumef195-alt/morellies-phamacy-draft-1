@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: morellies-pharmacy
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PESAPAL_MODE
+        value: sandbox
+      - key: PESAPAL_CURRENCY
+        value: UGX
+      - key: APP_ORIGIN
+        value: https://morellies-phamacy1.vercel.app
+      - key: PESAPAL_PUBLIC_URL
+        value: https://morellies-phamacy1.vercel.app
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
